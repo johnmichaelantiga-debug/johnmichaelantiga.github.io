@@ -1,0 +1,980 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>John Michael Antiga - My Portfolio</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary-dark-red: #330000;
+            --accent-red: #800000;
+            --text-light: #f0f0f0;
+            --text-gold: #FFD700;
+            --gold-glow: 0 0 8px #FFD700, 0 0 12px #FFD700;
+            --card-bg: #1a0000;
+            --border-color: #550000;
+            --font-heading: 'Playfair Display', serif;
+            --font-body: 'Montserrat', sans-serif;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--primary-dark-red);
+            color: var(--text-light);
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+            scroll-behavior: smooth;
+            background-image: url('https://www.transparenttextures.com/patterns/dark-fish-skin.png');
+        }
+
+        .app-container {
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        .hidden { display: none !important; }
+
+        h1, h2, h3 {
+            font-family: var(--font-heading);
+            color: var(--text-light);
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        header {
+            background-color: var(--card-bg);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            font-size: 2.2rem;
+            font-weight: 900;
+            color: var(--text-gold);
+            text-decoration: none;
+            text-shadow: var(--gold-glow);
+            transition: all 0.3s ease-in-out;
+        }
+        .logo:hover {
+            transform: scale(1.05);
+            text-shadow: 0 0 10px var(--text-gold), 0 0 15px var(--text-gold);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            font-weight: 600;
+        }
+        .nav-link {
+            text-decoration: none;
+            color: var(--text-light);
+            padding: 0.5rem 0;
+            position: relative;
+            transition: color 0.3s, text-shadow 0.3s;
+            cursor: pointer;
+            letter-spacing: 0.5px;
+        }
+        .nav-link:hover {
+            color: var(--text-gold);
+            text-shadow: var(--gold-glow);
+        }
+        .active-link {
+            color: var(--text-gold);
+            text-shadow: var(--gold-glow);
+        }
+        .active-link::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background-color: var(--text-gold);
+            box-shadow: var(--gold-glow);
+            border-radius: 2px;
+        }
+
+        .auth-controls {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .btn {
+            padding: 0.8rem 1.8rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 700;
+            font-family: var(--font-body);
+            transition: all 0.3s ease-in-out;
+            letter-spacing: 0.8px;
+            text-transform: uppercase;
+        }
+        .btn-gold {
+            background-color: var(--text-gold);
+            color: var(--primary-dark-red);
+            box-shadow: var(--gold-glow);
+        }
+        .btn-gold:hover {
+            background-color: #FFD700;
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 0 12px var(--text-gold), 0 0 18px var(--text-gold);
+        }
+        .btn-red-outline {
+            background-color: transparent;
+            color: var(--text-gold);
+            border: 2px solid var(--text-gold);
+            box-shadow: var(--gold-glow);
+        }
+        .btn-red-outline:hover {
+            background-color: var(--text-gold);
+            color: var(--primary-dark-red);
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 0 12px var(--text-gold), 0 0 18px var(--text-gold);
+        }
+
+        .main-content {
+            flex-grow: 1;
+            padding: 3rem 0;
+        }
+
+        .section-title {
+            font-size: 3rem;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 3rem;
+            color: var(--text-gold);
+            text-shadow: var(--gold-glow);
+            position: relative;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--border-color);
+        }
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background-color: var(--text-gold);
+            box-shadow: var(--gold-glow);
+            border-radius: 2px;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            padding: 2.5rem;
+            border-radius: 10px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.6);
+            border: 1px solid var(--border-color);
+            transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.8), 0 0 15px rgba(255, 215, 0, 0.4);
+        }
+
+        .gold-text {
+            color: var(--text-gold);
+            text-shadow: var(--gold-glow);
+        }
+        .profile-pic {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto 2.5rem; 
+            display: block;
+            border: 5px solid var(--text-gold);
+            box-shadow: 0 0 15px rgba(255, 215, 0, 0.8), 0 0 25px rgba(255, 215, 0, 0.5);
+            transition: transform 0.3s ease;
+        }
+        .profile-pic:hover {
+            transform: scale(1.05) rotate(1deg);
+        }
+        
+        .hero-section {
+            text-align: center;
+            padding: 6rem 2rem;
+            background: linear-gradient(135deg, var(--primary-dark-red) 0%, #1a0000 100%);
+            border: 2px solid var(--border-color);
+        }
+        .hero-subtitle {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: var(--text-gold);
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: var(--gold-glow);
+        }
+        .hero-section h1 {
+            font-size: 4.5rem;
+            font-weight: 900;
+            margin-bottom: 1.5rem;
+            color: var(--text-light);
+        }
+        .hero-description {
+            font-size: 1.6rem;
+            max-width: 900px;
+            margin: 0 auto 3.5rem;
+            color: var(--text-light);
+            line-height: 1.5;
+        }
+        .hero-actions {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+        }
+
+        .grid-layout {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2.5rem;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 1.2rem;
+            margin-top: 1.5rem;
+        }
+        .skill-tag {
+            background-color: var(--accent-red);
+            color: var(--text-gold);
+            padding: 0.8rem 1.2rem;
+            border-radius: 8px;
+            text-align: center;
+            font-size: 1rem;
+            font-weight: 700;
+            border: 1px solid var(--text-gold);
+            box-shadow: 0 0 5px rgba(255, 215, 0, 0.5);
+            transition: all 0.3s ease;
+        }
+        .skill-tag:hover {
+            transform: scale(1.05);
+            background-color: #550000;
+            box-shadow: var(--gold-glow);
+        }
+
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+        }
+        .project-item {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            overflow: hidden;
+        }
+        .project-item img {
+            width: 100%;
+            height: 220px;
+            object-fit: cover;
+            border-bottom: 3px solid var(--text-gold);
+            border-radius: 8px 8px 0 0;
+            filter: brightness(0.8);
+            transition: filter 0.3s ease;
+        }
+        .project-item:hover img {
+            filter: brightness(1);
+        }
+        .project-content {
+            padding: 1.8rem;
+            flex-grow: 1;
+        }
+        .project-content h3 {
+            font-size: 1.8rem;
+            color: var(--text-gold);
+            margin-bottom: 0.7rem;
+            text-shadow: 0 0 5px rgba(255, 215, 0, 0.5);
+        }
+        .project-content .tech-stack {
+            font-style: italic;
+            color: #bbb;
+            margin-bottom: 1.2rem;
+            display: block;
+            font-size: 0.95rem;
+        }
+
+        .form-container {
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        .form-group {
+            margin-bottom: 1.8rem;
+        }
+        .form-group label {
+            display: block;
+            margin-bottom: 0.8rem;
+            font-weight: 600;
+            color: var(--text-gold);
+            text-shadow: 0 0 5px rgba(255, 215, 0, 0.3);
+        }
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 12px 18px;
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+            background-color: #220000;
+            color: var(--text-light);
+            box-sizing: border-box;
+            font-size: 1.1rem;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+        .form-group input:focus, .form-group textarea:focus {
+            border-color: var(--text-gold);
+            box-shadow: var(--gold-glow);
+            outline: none;
+        }
+        .validation-error {
+            color: #ff6b6b;
+            font-size: 0.9rem;
+            margin-top: 0.5rem;
+        }
+        .error-message {
+            background-color: #4a0000;
+            color: #ffcccc;
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            border: 1px solid #ff4d4d;
+            text-align: center;
+            margin-bottom: 2rem;
+            box-shadow: 0 0 10px rgba(255, 77, 77, 0.5);
+        }
+        .success-message {
+            background-color: #28a745;
+            color: white;
+            padding: 1rem 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+            border: 1px solid #218838;
+            box-shadow: 0 0 10px rgba(40, 167, 69, 0.5);
+            margin-top: 1.5rem;
+        }
+        .demo-credentials {
+            text-align: center;
+            font-size: 0.95rem;
+            color: #aaa;
+            margin-top: 1.5rem;
+        }
+
+        .contact-layout {
+            grid-template-columns: 2fr 1fr;
+            align-items: start;
+        }
+        .contact-info-card {
+            padding: 2rem;
+        }
+        .contact-details {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            margin-top: 1.5rem;
+        }
+        .contact-item {
+            display: flex;
+            align-items: center;
+            color: var(--text-light);
+            text-decoration: none;
+            font-size: 1.1rem;
+            transition: color 0.3s, transform 0.3s;
+        }
+        .contact-item:hover {
+            color: var(--text-gold);
+            transform: translateX(5px);
+            text-shadow: var(--gold-glow);
+        }
+        .contact-item svg {
+            width: 28px;
+            height: 28px;
+            margin-right: 15px;
+            color: var(--text-gold);
+            flex-shrink: 0;
+            filter: drop-shadow(0 0 3px rgba(255, 215, 0, 0.5));
+        }
+
+        footer {
+            background-color: #110000;
+            color: #888;
+            padding: 2rem 0;
+            text-align: center;
+            margin-top: 5rem;
+            border-top: 1px solid var(--border-color);
+            box-shadow: inset 0 5px 15px rgba(0, 0, 0, 0.4);
+        }
+        footer p {
+            margin: 0.6rem 0;
+        }
+        .user-id-text {
+            font-size: 0.85rem;
+            color: #666;
+            /* Removed since Firebase UID is gone */
+            display: none; 
+        }
+
+        .modal {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.85);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 1000;
+        }
+        .modal-content {
+            background-color: var(--card-bg);
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8), var(--gold-glow);
+            max-width: 450px;
+            width: 90%;
+            text-align: center;
+            border: 1px solid var(--text-gold);
+        }
+        .modal-content h3 {
+            color: var(--text-gold);
+            margin-bottom: 1.5rem;
+            text-shadow: var(--gold-glow);
+        }
+        .modal-content p {
+            color: var(--text-light);
+        }
+        .modal-actions {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+      
+        @media (min-width: 768px) {
+            .grid-layout {
+                grid-template-columns: 1fr 1fr;
+            }
+            .contact-layout {
+                grid-template-columns: 2fr 1fr;
+            }
+            .hero-section h1 {
+                font-size: 4.5rem;
+            }
+            .skills-grid {
+                grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            }
+            .nav-links {
+                display: flex;
+            }
+            nav {
+                flex-direction: row;
+            }
+        }
+
+        @media (max-width: 767px) {
+            nav {
+                flex-direction: column;
+                padding: 1.5rem 0;
+            }
+            .auth-controls {
+                margin-top: 1rem;
+            }
+            .nav-links {
+                margin-top: 1rem;
+                justify-content: center;
+                flex-wrap: wrap;
+                gap: 1rem;
+            }
+            .hero-section h1 {
+                font-size: 3rem;
+            }
+            .hero-description {
+                font-size: 1.2rem;
+            }
+            .hero-actions {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            .section-title {
+                font-size: 2.2rem;
+            }
+            .card {
+                padding: 1.5rem;
+            }
+            .contact-layout {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div id="app" class="app-container">
+
+        <header id="navbar">
+            <nav class="container">
+                <a href="#" onclick="navigateTo('home')" class="logo">
+                    John Antiga
+                </a>
+                
+                <div id="main-nav-links" class="nav-links hidden">
+                    <a class="nav-link" data-view="home" onclick="navigateTo('home')">Home</a>
+                    <a class="nav-link" data-view="about" onclick="navigateTo('about')">About Me</a>
+                    <a class="nav-link" data-view="projects" onclick="navigateTo('projects')">Projects</a>
+                    <a class="nav-link" data-view="contact" onclick="navigateTo('contact')">Contact</a>
+                </div>
+
+                <div id="auth-controls" class="auth-controls">
+                    <button id="login-btn-nav" onclick="navigateTo('login')" class="btn btn-gold hidden">
+                        Admin Access
+                    </button>
+                    <button id="logout-btn-nav" onclick="handleLogout()" class="btn btn-red-outline hidden">
+                        Logout
+                    </button>
+                </div>
+            </nav>
+        </header>
+
+        <main class="main-content">
+            <div class="container">
+            
+                <div id="views">
+                    
+                    <section id="login-view" class="view">
+                        <div class="form-container card">
+                            <h2 class="section-title">Admin Login</h2>
+                            <form id="login-form" onsubmit="event.preventDefault(); handleLogin();">
+                                
+                                <div id="login-error-message" class="error-message hidden">
+                                    <strong>Access Denied!</strong> 
+                                    <span id="login-error-text">Invalid credentials.</span>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="username">Username/Email</label>
+                                    <input type="email" id="username" name="username" required placeholder="admin@example.com">
+                                    <p id="username-error" class="validation-error hidden">Please enter a valid email.</p>
+                                </div>
+
+                                <div class="form-group">
+                                    <label for="password">Password</label>
+                                    <input type="password" id="password" name="password" required placeholder="••••••••">
+                                    <p id="password-error" class="validation-error hidden">Password cannot be empty.</p>
+                                </div>
+
+                                <button type="submit" class="btn btn-gold">
+                                    Secure Access
+                                </button>
+                                
+                                <p class="demo-credentials">Use this: admin@example.com / password123</p>
+                            </form>
+                        </div>
+                    </section>
+
+                    <section id="home-view" class="view hidden">
+                        <div class="card hero-section">
+                            
+                            <img src="ProfilePhoto.jpg" 
+                                 alt="Emerson Pesito Profile Picture" 
+                                 class="profile-pic"
+                                 onerror="this.onerror=null; this.src='https://placehold.co/200x200/550000/FFD700?text=JM+Antiga';"
+                            >
+                            
+                            <p class="hero-subtitle">Crafting Electronic</p>
+                            <h1>
+                                Welcome, I'm <span class="gold-text">John Michael Antiga</span>
+                            </h1>
+                            <p class="hero-description">
+                              Hello Im John Michael Antiga an aspiring IT student passionate about technology and innovation. I dedicated to learning the fundamentals of computer science, programming, and network systems while continuously exploring emerging technologies. As an IT student solving complex problems, developing software solutions, and understanding the intricacies of cybersecurity and data management. My curiosity and determination drive me to stay updated with the latest trends in technology, making my self a motivated learner ready to tackle challenges in the ever-evolving world of information technology.
+                            </p>
+                            <div class="hero-actions">
+                                <button onclick="navigateTo('projects')" class="btn btn-gold">
+                                    View My Projects
+                                </button>
+                                <button onclick="navigateTo('about')" class="btn btn-red-outline">
+                                    Discover My Journey
+                                </button>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section id="about-view" class="view hidden">
+                        <h2 class="section-title">About John Antiga</h2>
+
+                        <div class="grid-layout">
+                            
+                            <div class="card">
+                                <h3><span class="gold-text">My Journey to Success</span></h3>
+                                <p>
+                                   My journey of success as an IT student has been one of curiosity, perseverance, and growth. From my first encounter with computers and coding, I realized the endless possibilities that technology offers. Each challenge I faced, from learning programming languages to understanding complex network systems, became a stepping stone toward my goals. I embraced every opportunity to learn, adapt, and improve, knowing that persistence and dedication are key to success. Today, I continue to push my limits, striving not only to master technical skills but also to develop problem-solving abilities, creativity, and a mindset ready for innovation. My journey is ongoing, and every achievement fuels my passion to make a meaningful impact in the world of information technology.
+                                </p>
+                            </div>
+
+                            <div class="card">
+                                <h3><span class="gold-text">Philosophy & Drive</span></h3>
+                                <p>
+                                   My philosophy is simple: continuous learning and purposeful action lead to meaningful success. I believe that challenges are opportunities in disguise and that curiosity, persistence, and adaptability are essential to growth. In the field of IT, where technology evolves constantly, I am driven by a desire to not just keep up but to innovate and create solutions that make a difference. My motivation comes from a passion for problem-solving, a commitment to excellence, and the belief that every small step forward brings me closer to my goals. I strive to combine technical knowledge with creativity and integrity, ensuring that my work contributes positively to both my personal growth and the wider community.
+                                </p>
+                            </div>
+                            
+                            <div class="card">
+                                <h3><span class="gold-text">Technical Prowess</span></h3>
+                                <div class="skills-grid">
+                                    <span class="skill-tag">Java</span>
+                                    <span class="skill-tag">Python</span>
+                                    <span class="skill-tag">HTML</span>
+                                    <span class="skill-tag">CSS</span>
+                                    <span class="skill-tag">JavaScript</span>
+                                    <span class="skill-tag">CSS+</span>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section id="projects-view" class="view hidden">
+                        <h2 class="section-title">My Digital Creations</h2>
+                        
+                        <div class="project-grid">
+                            
+                            <div class="project-item card">
+                                <img src="ProjectNo.1.jpg" alt="LOG OUT BUTTON" loading="lazy">
+                                <div class="project-content">
+                                    <h3>1. Log Out Button</h3>
+                                    <span class="tech-stack">HTML, CSS, JavaScript</span>
+                                    <p>
+                                        Developed a Log Out Button using HTML, CSS,and JavaScript for our ITE 10 project.
+                                    </p>
+                                </div>
+                            </div>
+                            
+                            <div class="project-item card">
+                                <img src="ProjectNo.2.jpg" alt="Contact or Customer Support" loading="lazy">
+                                <div class="project-content">
+                                    <h3>2. Customer Support Service</h3>
+                                    <span class="tech-stack">HTML, CSS, and JavaScript</span>
+                                    <p>
+                                        Engineered a Customer Support Service for our ITE 10 project using HTML, CSS, and JavaScript languages.
+                                    </p>
+                            </div>
+                            </div>
+
+                            <div class="project-item card">
+                                <img src="ProjectNo.3.jpg" alt="About Me Navigation Bar" loading="lazy">
+                                <div class="project-content">
+                                    <h3>3. About Me Navigation Bar</h3>
+                                    <span class="tech-stack">HTML, CSS, and JavaScript</span>
+                                    <p>
+                                        Designed and implemented a About Me Navigation Bar using HTML, CSS, and JavaScript for our ITE 10 project.
+                                    </p>
+                                </div>
+                            </div>
+
+                            <div class="project-item card">
+                                <img src="ProjectNo.4.jpg" alt="Log In Button" loading="lazy">
+                                <div class="project-content">
+                                    <h3>4. Log In Button</h3>
+                                    <span class="tech-stack">HTML, CSS, and JavaScript</span>
+                                    <p>
+                                        Built a Log In Button without Database amd only using Demo Credentials for log in using HTML, CSS, JavaScript for our ITE 10 project.
+                                    </p>
+                                </div>
+                            </div>
+                            
+                        </div>
+                    </section>
+
+                    <section id="contact-view" class="view hidden">
+                        <h2 class="section-title">Forge a Connection</h2>
+                        
+                        <div class="grid-layout contact-layout">
+                            
+                            <div class="card">
+                                <h3 class="gold-text">Let's Discuss Your Vision.</h3>
+                                <form id="contact-form" onsubmit="event.preventDefault(); handleContactSubmit();">
+                                    <div class="form-group">
+                                        <label for="c-name">Your Esteemed Name</label>
+                                        <input type="text" id="c-name" name="name" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="c-email">Your Email Address</label>
+                                        <input type="email" id="c-email" name="email" required>
+                                    </div>
+                                    <div class="form-group">
+                                        <label for="c-message">Your Inquiry / Message</label>
+                                        <textarea id="c-message" name="message" rows="5" required></textarea>
+                                    </div>
+                                    <button type="submit" class="btn btn-gold">
+                                        Dispatch Message
+                                    </button>
+                                    
+                                    <div id="contact-success" class="success-message hidden">
+                                        Your message has been received by John! Expect a reply within 24 hours.
+                                    </div>
+                                </form>
+                            </div>
+                            
+                            <div class="card contact-info-card">
+                                <h3 class="gold-text">Direct Line to Excellence</h3>
+                                <div class="contact-details">
+                                    <a href="mailto:emerson.pesito.dev@email.com" class="contact-item">
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+                                            <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z" />
+                                            <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z" />
+                                        </svg>
+                                        <span>johnmichael.antiga@gmail.com</span>
+                                    </a>
+                                    <a href="tel:+15559876543" class="contact-item">
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+                                            <path fill-rule="evenodd" d="M7 2a2 2 0 00-2 2v12a2 2 0 002 2h6a2 2 0 002-2V4a2 2 0 00-2-2H7zm3 14a1 1 0 100-2 1 1 0 000 2z" clip-rule="evenodd" />
+                                        </svg>
+                                        <span>+63 985 585 5550</span>
+                                    </a>
+                                    <a href="#" class="contact-item">
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+                                            <path fill-rule="evenodd" d="M10 2a8 8 0 100 16 8 8 0 000-16zM5 9a1 1 0 011-1h8a1 1 0 110 2H6a1 1 0 01-1-1zm1 3a1 1 0 100 2h8a1 1 0 100-2H6z" clip-rule="evenodd" />
+                                        </svg>
+                                        <span>LinkedIn (John Michael Antiga)</span>
+                                    </a>
+                                    <a href="#" class="contact-item">
+                                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor">
+                                            <path fill-rule="evenodd" d="M10 0C4.477 0 0 4.477 0 10s4.477 10 10 10 10-4.477 10-10S15.523 0 10 0zm-2 15.5V4.5L13.5 10 8 15.5z" clip-rule="evenodd" />
+                                        </svg>
+                                        <span>GitHub Repositories</span>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                    
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <div class="container">
+                <p>&copy; 2024 John Michael Antiga - World Class Developer Portfolio. All rights reserved.</p>
+                <p class="user-id-text">
+                  
+                </p>
+            </div>
+        </footer>
+
+    </div>
+
+    <div id="logout-modal" class="modal hidden">
+        <div class="modal-content">
+            <h3 class="gold-text">Logout Confirmation</h3>
+            <p id="logout-confirmation-message">Are you sure you wish to log out?</p>
+            <div class="modal-actions">
+                <button onclick="closeModal()" class="btn btn-red-outline">
+                    Cancel
+                </button>
+                <button onclick="confirmLogout()" class="btn btn-gold">
+                    Confirm Logout
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+      
+        let isAuthenticated = localStorage.getItem('isLoggedIn') === 'true';
+
+      
+        const MOCK_EMAIL = 'admin@example.com';
+        const MOCK_PASSWORD = 'password123';
+      
+
+        const views = document.querySelectorAll('.view');
+        const navLinks = document.querySelectorAll('.nav-link');
+        const mainNavLinks = document.getElementById('main-nav-links');
+        const loginBtnNav = document.getElementById('login-btn-nav');
+        const logoutBtnNav = document.getElementById('logout-btn-nav');
+
+        function updateUILayout() {
+            if (isAuthenticated) {
+                mainNavLinks.classList.remove('hidden');
+                loginBtnNav.classList.add('hidden');
+                logoutBtnNav.classList.remove('hidden');
+            } else {
+                mainNavLinks.classList.add('hidden');
+                loginBtnNav.classList.remove('hidden');
+                logoutBtnNav.classList.add('hidden');
+            }
+        }
+
+      
+        function updateView(viewId) {
+            const targetViewId = viewId + '-view';
+            views.forEach(view => {
+                view.classList.add('hidden');
+            });
+            const targetView = document.getElementById(targetViewId);
+            if (targetView) {
+                targetView.classList.remove('hidden');
+            }
+        }
+
+      
+        function updateActiveLink(viewId) {
+            navLinks.forEach(link => {
+                link.classList.remove('active-link');
+                if (link.getAttribute('data-view') === viewId) {
+                    link.classList.add('active-link');
+                }
+            });
+        }
+
+
+        window.navigateTo = function(viewId) {
+            
+          
+            if (viewId !== 'login' && !isAuthenticated) {
+              
+                updateView('login'); 
+                updateActiveLink('login');
+                updateUILayout();
+                return;
+            }
+          
+
+            updateView(viewId);
+            updateActiveLink(viewId);
+            updateUILayout();
+        }
+
+        function validateForm(form) {
+            let isValid = true;
+            const inputs = form.querySelectorAll('input:required, textarea:required');
+
+            inputs.forEach(input => {
+                const errorElement = document.getElementById(input.id + '-error');
+                
+              
+                if (input.id === 'username' && !input.value.includes('@')) {
+                    if(errorElement) { errorElement.textContent = "Please enter a valid email address."; errorElement.classList.remove('hidden'); }
+                    isValid = false;
+                } 
+              
+                else if (!input.value.trim()) {
+                    if(errorElement) { errorElement.textContent = "This field cannot be empty."; errorElement.classList.remove('hidden'); }
+                    isValid = false;
+                } 
+                else {
+                    if(errorElement) { errorElement.classList.add('hidden'); }
+                }
+            });
+            return isValid;
+        }
+
+        window.handleLogin = function() {
+            const form = document.getElementById('login-form');
+            const usernameInput = document.getElementById('username');
+            const passwordInput = document.getElementById('password');
+            const errorMessageDiv = document.getElementById('login-error-message');
+
+          
+            errorMessageDiv.classList.add('hidden');
+            
+          
+            if (!validateForm(form)) return; 
+
+            const username = usernameInput.value.trim();
+            const password = passwordInput.value.trim();
+
+          
+            if (username === MOCK_EMAIL && password === MOCK_PASSWORD) {
+                isAuthenticated = true;
+                localStorage.setItem('isLoggedIn', 'true');
+                navigateTo('home');
+              
+                form.reset(); 
+
+            } else {
+                document.getElementById('login-error-text').textContent = "Invalid username or password. Please use the demo credentials.";
+                errorMessageDiv.classList.remove('hidden');
+              
+                passwordInput.value = '';
+            }
+        }
+
+        window.handleLogout = function() {
+            document.getElementById('logout-modal').classList.remove('hidden');
+        }
+
+        window.closeModal = function() {
+            document.getElementById('logout-modal').classList.add('hidden');
+        }
+
+        window.confirmLogout = function() {
+            closeModal();
+
+          
+            isAuthenticated = false;
+            localStorage.removeItem('isLoggedIn');
+
+            const modalMessage = document.getElementById('logout-confirmation-message');
+            modalMessage.textContent = 'Session terminated. Access revoked.';
+            
+          
+            document.getElementById('logout-modal').classList.remove('hidden');
+
+            setTimeout(() => {
+                document.getElementById('logout-modal').classList.add('hidden');
+                navigateTo('login');
+            }, 2000);
+        }
+
+        window.handleContactSubmit = function() {
+            const form = document.getElementById('contact-form');
+            const successMessage = document.getElementById('contact-success');
+
+            if (validateForm(form)) {
+                successMessage.classList.remove('hidden');
+                form.reset();
+
+                setTimeout(() => {
+                    successMessage.classList.add('hidden');
+                }, 5000);
+            }
+        }
+
+      
+        window.addEventListener('load', () => {
+            if (isAuthenticated) {
+                navigateTo('home');
+            } else {
+                navigateTo('login');
+            }
+        });
+    </script>
+
+</body>
+</html>
+index.html
+Displaying index.html.
